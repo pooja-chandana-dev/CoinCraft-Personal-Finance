@@ -1,0 +1,352 @@
+{
+  "brand": {
+    "name": "CoinCraft",
+    "subtitle": "Personal Finance & Smart Money Companion"
+  },
+  "nav": {
+    "overview": "Overview",
+    "budget": "Smart Budget",
+    "interest": "Interest & EMI",
+    "safety": "Payment Safety",
+    "credit": "Credit Hub",
+    "alarms": "EMI Alarms"
+  },
+  "header": {
+    "notifications": "EMI & Interest Alerts",
+    "enableBrowserAlerts": "Enable Browser Alerts",
+    "browserAlertsEnabled": "Browser Alerts Active",
+    "noUrgentAlerts": "All caught up! No EMIs due within your alert window.",
+    "viewAllAlarms": "Open EMI Alarm Center",
+    "dueInDays": "Due in {days} days",
+    "dueToday": "Due Today",
+    "dueTomorrow": "Due Tomorrow"
+  },
+  "banner": {
+    "upcomingPrefix": "Upcoming EMI Reminder:",
+    "upcomingSingle": "{title} ({lender}) of {amount} is due in {days} days ({date}).",
+    "upcomingToday": "{title} ({lender}) of {amount} is due TODAY ({date}).",
+    "upcomingMultiple": "{count} EMI payments need attention soon — next is {title} ({amount}) in {days} days.",
+    "reviewBtn": "Review EMI Details"
+  },
+  "welcome": {
+    "eyebrow": "Institutional Clarity for Every Indian Household",
+    "header": "Welcome to CoinCraft",
+    "tagline": "Crafting Clarity, Confidence, and Control Over Every Rupee.",
+    "description": "Demystify interest, master your monthly cash flow, protect your digital payments, and stay ahead of every EMI due date—in plain English or Hindi.",
+    "quoteLabel": "Daily Financial Wisdom",
+    "cycleQuote": "Another Quote",
+    "ctaBudget": "Open Smart Budget",
+    "ctaAlarms": "Manage EMI Alarms"
+  },
+  "overview": {
+    "pillarsHeading": "Four Pillars of Everyday Financial Confidence",
+    "pillarsSubheading": "Interactive tools built around ₹ INR, UPI, CIBIL scores, and real Indian household decisions.",
+    "pillar1Title": "Smart Budgeting",
+    "pillar1Desc": "Balance Needs, Wants, and SIP Savings using the 50-30-20 rule or your own custom target split.",
+    "pillar2Title": "Interest & EMIs",
+    "pillar2Desc": "See how compounding grows wealth—or swells debt—and calculate exact loan EMIs before borrowing.",
+    "pillar3Title": "Digital Payment Safety",
+    "pillar3Desc": "Spot UPI collect traps, fake QR codes, phishing SMS, and screen-sharing fraud in an interactive lab.",
+    "pillar4Title": "Credit & Cards",
+    "pillar4Desc": "Understand CIBIL (300–900) drivers and escape the 36–42% 'Minimum Amount Due' interest trap.",
+    "exploreModule": "Explore Module",
+    "snapshotBudgetTitle": "Latest Saved Budget",
+    "snapshotEmiTitle": "Next Scheduled EMI",
+    "snapshotIncome": "Monthly Income",
+    "snapshotSavings": "Savings & SIPs",
+    "snapshotNoBudget": "No budget saved yet. Create one in Smart Budget.",
+    "snapshotNoEmi": "No active EMI alarms configured.",
+    "snapshotPaid": "Current Cycle Paid"
+  },
+  "budget": {
+    "title": "Smart Budget Simulator",
+    "subtitle": "Allocate your monthly ₹ take-home income across Needs, Wants, and Savings, benchmarked against the 50-30-20 framework.",
+    "modeBenchmark": "50-30-20 Benchmark",
+    "modeCustom": "Custom Target Mode",
+    "monthlyIncome": "Monthly Take-Home Income (₹)",
+    "planName": "Budget Plan Name",
+    "planNamePlaceholder": "e.g., Monthly Salary Plan",
+    "savePlan": "Save Plan to Database",
+    "saving": "Saving...",
+    "savedPlansTitle": "Saved Budget Plans",
+    "loadPlan": "Load",
+    "deletePlan": "Delete",
+    "noSavedPlans": "No saved plans yet.",
+    "needsLabel": "Needs (Rent, Groceries, Utilities, EMIs)",
+    "wantsLabel": "Wants (Dining, Travel, Shopping, OTT)",
+    "savingsLabel": "Savings & Investments (Emergency Fund, SIPs, PPF)",
+    "customTargetsTitle": "Customize Target Percentages (Must total 100%)",
+    "targetNeeds": "Target Needs %",
+    "targetWants": "Target Wants %",
+    "targetSavings": "Target Savings %",
+    "summaryAllocated": "Total Allocated",
+    "summaryRemaining": "Unallocated Surplus / Deficit",
+    "surplusText": "Monthly Surplus",
+    "deficitText": "Over Budget (Deficit)",
+    "balancedText": "100% Allocated",
+    "chartMixTitle": "Monthly Allocation Mix",
+    "chartCompareTitle": "Your Split vs. Target Benchmark (%)",
+    "chartActual": "Your Split (%)",
+    "chartTarget": "Target (%)",
+    "needsShort": "Needs",
+    "wantsShort": "Wants",
+    "savingsShort": "Savings",
+    "guidanceTitle": "Tailored Financial Guidance",
+    "guidanceDeficit": "Your planned spending exceeds your monthly income by {amount}. Trim Wants first or revisit recurring subscriptions before touching Savings.",
+    "guidanceLowSavings": "Your savings rate is {pct}% (target {target}%). Try automating a SIP right on salary day so savings happen before discretionary spending.",
+    "guidanceHighNeeds": "Essential Needs take {pct}% of income. While fixed costs like rent are harder to change quickly, avoid adding new EMIs until income grows.",
+    "guidanceHighWants": "Lifestyle Wants are at {pct}% (above your {target}% target). A 48-hour pause before online purchases can recover thousands every month.",
+    "guidanceHealthy": "Strong discipline! You are saving {pct}% of your income while keeping Needs and Wants well-balanced."
+  },
+  "interest": {
+    "title": "Interest Explorer & EMI Calculator",
+    "subtitle": "Compare simple vs. compound growth over time and plan any loan with complete clarity on interest cost.",
+    "tabExplorer": "Simple vs. Compound Interest",
+    "tabEmi": "Loan & EMI Planner",
+    "principal": "Principal Amount (₹)",
+    "rate": "Annual Interest Rate (% p.a.)",
+    "years": "Time Horizon (Years)",
+    "compoundingFreq": "Compounding Frequency",
+    "freqAnnual": "Yearly (1x)",
+    "freqQuarterly": "Quarterly (4x)",
+    "freqMonthly": "Monthly (12x)",
+    "siTotal": "Simple Interest Final Value",
+    "ciTotal": "Compound Interest Final Value",
+    "ciAdvantage": "Compounding Difference",
+    "siInterestOnly": "Simple Interest Earned/Paid",
+    "ciInterestOnly": "Compound Interest Earned/Paid",
+    "chartGrowthTitle": "Growth Trajectory Over Time (₹)",
+    "yearLabel": "Year {n}",
+    "chartPrincipal": "Principal",
+    "chartSimple": "Simple Interest Total",
+    "chartCompound": "Compound Interest Total",
+    "explorerInsight": "Notice how the gap widens rapidly in later years: compounding earns—or charges—interest on prior interest. Great for SIPs and PPF; dangerous for unpaid credit card balances.",
+    "loanAmount": "Loan Amount (₹)",
+    "loanRate": "Loan Interest Rate (% p.a.)",
+    "loanTenure": "Loan Tenure",
+    "unitYears": "Years",
+    "unitMonths": "Months",
+    "loanNameLabel": "Loan Purpose / Label (for Alarm)",
+    "loanNamePlaceholder": "e.g., Home Renovation Loan",
+    "monthlyEmi": "Monthly EMI",
+    "totalInterest": "Total Interest Payable",
+    "totalPayment": "Total Amount Payable",
+    "principalShare": "Principal",
+    "interestShare": "Interest",
+    "setEmiAlarmBtn": "Set EMI Alarm for This Loan",
+    "emiChartTitle": "Principal vs. Total Interest Split"
+  },
+  "safety": {
+    "title": "Digital Payment Safety Lab",
+    "subtitle": "Master essential UPI, OTP, and QR rules—then test your instincts in our interactive 'Spot the Scam' sandbox.",
+    "guidesTitle": "5 Golden Rules of Digital Payment Safety",
+    "guides": [
+      {
+        "tag": "UPI PIN Rule",
+        "title": "PIN Is Only for Paying—Never Receiving",
+        "body": "Receiving money via UPI never requires entering your UPI PIN or scanning a QR code. If a buyer or caller asks you to enter your PIN to 'claim a refund or prize', it is 100% a scam."
+      },
+      {
+        "tag": "QR Code Trap",
+        "title": "Verify Collect Requests & Merchant Names",
+        "body": "Fraudsters send UPI 'Collect Requests' disguised as cashback or marketplace advance payments. Always read whether the screen says 'Paying' or 'Receiving' before tapping Approve."
+      },
+      {
+        "tag": "OTP & Links",
+        "title": "Never Share OTPs or Click Urgent SMS Links",
+        "body": "Banks never ask for OTPs, CVV, or card PINs over phone or SMS. Look out for urgent threats like 'Account blocked tonight' pointing to misspelled lookalike URLs."
+      },
+      {
+        "tag": "Remote Access",
+        "title": "Block Screen-Sharing Support Apps",
+        "body": "Never install AnyDesk, TeamViewer, or QuickSupport on a stranger's request for KYC or courier refunds—they can watch your screen and capture banking OTPs."
+      },
+      {
+        "tag": "Helpline Spoofing",
+        "title": "Use Only Official App Helpdesks",
+        "body": "Avoid calling customer-care numbers found via random search ads or social posts. Use only the helpline listed inside your official bank or UPI app."
+      }
+    ],
+    "sandboxTitle": "Interactive 'Spot the Scam' Sandbox",
+    "sandboxSubtitle": "Evaluate 6 realistic Indian payment alerts, QR prompts, and SMS messages. Decide whether each is Safe to Proceed or a Scam.",
+    "scoreLabel": "Safety Score",
+    "scenarioProgress": "Scenario {current} of {total}",
+    "btnSafe": "Safe to Proceed",
+    "btnScam": "Report as Scam",
+    "btnNext": "Next Scenario",
+    "btnReset": "Restart Sandbox",
+    "verdictCorrect": "Sharp eye! Correct assessment.",
+    "verdictWrong": "Watch out! Here is why that choice is risky:",
+    "completedTitle": "Safety Lab Completed!",
+    "completedMsg": "You spotted {score} out of {total} scenarios accurately. Keep these verification habits active for every rupee transfer.",
+    "scenarios": [
+      {
+        "id": 1,
+        "channel": "UPI Collect Request",
+        "sender": "olx-buyer-pay99@okicici",
+        "subject": "Collect Request: ₹14,500 — 'Receive Advance for Sofa'",
+        "message": "Hi, I am buying your sofa. Accept this UPI request and enter your 4-digit UPI PIN so ₹14,500 gets credited to your bank immediately.",
+        "isScam": true,
+        "explanation": "Scam Alert! A UPI Collect Request deducts money FROM your account—it never credits money. Entering your UPI PIN authorizes an outgoing transfer."
+      },
+      {
+        "id": 2,
+        "channel": "SMS Alert",
+        "sender": "VM-ELECBP",
+        "subject": "URGENT: Electricity Disconnection Tonight at 9:30 PM",
+        "message": "Dear Consumer, your electricity bill is unpaid. Power will be cut tonight. Call 98XX-XXXX-12 immediately or update payment at http://ebill-kyc-update.co.in",
+        "isScam": true,
+        "explanation": "Scam Alert! Threatening same-night disconnection + personal mobile number + suspicious third-party '.co.in' link are classic phishing red flags."
+      },
+      {
+        "id": 3,
+        "channel": "In-Store UPI Scan",
+        "sender": "Verified Merchant: Annapurna Kirana Store",
+        "subject": "Paying ₹480.00 via QR Standee at Counter",
+        "message": "You scanned the physical QR code at your neighborhood grocery counter. App displays 'Paying ₹480 to Annapurna Kirana Store (Merchant Verified)'.",
+        "isScam": false,
+        "explanation": "Safe to Proceed. You initiated the scan at a physical store, the verified merchant name matches the shop, and the amount matches your bill."
+      },
+      {
+        "id": 4,
+        "channel": "Phone Call + App Prompt",
+        "sender": "Caller claiming 'HDFC KYC Desk'",
+        "subject": "Install QuickSupport App to Complete Video KYC",
+        "message": "Your debit card will freeze in 2 hours. Download 'AnyDesk' from Play Store and read out the 9-digit code so our officer can refresh your KYC.",
+        "isScam": true,
+        "explanation": "Scam Alert! No bank asks customers to install remote screen-sharing apps like AnyDesk or TeamViewer. Doing so exposes your OTPs and netbanking."
+      },
+      {
+        "id": 5,
+        "channel": "Official Bank SMS",
+        "sender": "AX-SBIBNK",
+        "subject": "Pre-Debit Notice: Mutual Fund SIP Auto-Pay",
+        "message": "Reminder: Your registered e-Mandate for 'Nifty 50 Index SIP' of ₹3,000 will auto-debit on 05-Dec. No action or link click needed if you wish to continue.",
+        "isScam": false,
+        "explanation": "Safe / Informational Alert. RBI mandates 24-hour pre-debit notices for recurring auto-pay mandates. Notice there is no urgent link, OTP request, or PIN demand."
+      },
+      {
+        "id": 6,
+        "channel": "WhatsApp Cashback Message",
+        "sender": "+91 81XXX-XXXXX",
+        "subject": "Congratulations! You Won ₹5,000 Festive Cashback",
+        "message": "Scan the attached QR code and enter your UPI PIN to unlock ₹5,000 instant bank reward before midnight!",
+        "isScam": true,
+        "explanation": "Scam Alert! Unsolicited WhatsApp lottery/cashback QR codes that ask for your UPI PIN are designed to drain your account."
+      }
+    ]
+  },
+  "credit": {
+    "title": "Credit & Credit Card Knowledge Hub",
+    "subtitle": "Understand how CIBIL scores work, build smart card habits, and see the true cost of paying only the Minimum Amount Due.",
+    "scoreHeading": "Credit Score Fundamentals (300–900)",
+    "scoreRangeNote": "A CIBIL / credit score of 750+ unlocks faster approvals and lower loan interest rates.",
+    "bandPoor": "300–599: Needs Repair",
+    "bandFair": "600–699: Fair",
+    "bandGood": "700–749: Good",
+    "bandPrime": "750–900: Excellent",
+    "factors": [
+      {
+        "weight": "35%",
+        "title": "On-Time Payment History",
+        "desc": "Even a single missed EMI or late credit card bill stays on your credit report for years. Use CoinCraft's 3–4 day EMI alarms to stay spotless."
+      },
+      {
+        "weight": "30%",
+        "title": "Credit Utilization (<30%)",
+        "desc": "Try to spend under 30% of your total credit card limit (e.g., under ₹30,000 on a ₹1,00,000 limit) to signal low credit hunger."
+      },
+      {
+        "weight": "15%",
+        "title": "Credit Age & Stability",
+        "desc": "Keeping your oldest fee-free credit card active builds a longer track record of responsible credit behavior."
+      },
+      {
+        "weight": "20%",
+        "title": "Credit Mix & Inquiries",
+        "desc": "Avoid applying for multiple loans or cards simultaneously—each 'hard inquiry' temporarily dips your score."
+      }
+    ],
+    "trapTitle": "The 'Minimum Amount Due' Trap Simulator",
+    "trapSubtitle": "Paying only the 5% minimum due feels convenient—but triggers 36%–42% annual interest on the entire remaining balance and cancels your interest-free grace period.",
+    "cardBalance": "Outstanding Card Bill (₹)",
+    "cardApr": "Annual Card Interest Rate (% APR)",
+    "minDuePct": "Minimum Due (% of Balance)",
+    "fixedPay": "Alternative: Fixed Monthly Payment (₹)",
+    "minMonthsLabel": "Time to Clear (Minimum Due Only)",
+    "minInterestLabel": "Interest Paid (Minimum Due Only)",
+    "fixedMonthsLabel": "Time to Clear (Fixed Payment)",
+    "fixedInterestLabel": "Interest Paid (Fixed Payment)",
+    "interestSavedLabel": "Extra Interest Saved by Avoiding Min Due",
+    "monthsUnit": "{n} months",
+    "yearsMonthsUnit": "{y} yr {m} mo",
+    "tenPlusYears": "10+ years",
+    "trapChartTitle": "Remaining Card Balance Over Time (₹)",
+    "curveMinDue": "5% Minimum Due Only",
+    "curveFixed": "Fixed Monthly Repayment",
+    "habitsTitle": "3 Smart Credit Card Habits",
+    "habits": [
+      {
+        "title": "Billing Cycle vs. Due Date",
+        "desc": "Purchases made right after your statement generation date get up to 45–50 days of interest-free credit, while purchases just before billing get ~20 days."
+      },
+      {
+        "title": "The ₹1 Grace-Period Trap",
+        "desc": "If you pay ₹49,999 out of a ₹50,000 bill, you lose the interest-free grace period on NEW purchases too—interest accrues daily from day one."
+      },
+      {
+        "title": "Avoid ATM Cash Advances",
+        "desc": "Withdrawing cash on a credit card charges an instant 2.5%–3.5% fee PLUS daily interest from the very minute of withdrawal—no grace period applies."
+      }
+    ]
+  },
+  "alarms": {
+    "title": "Smart EMI & Interest Alarm Reminder System",
+    "subtitle": "Track recurring loan EMIs and credit card due dates with proactive 3–4 day advance reminders persisted in SQLite.",
+    "addBtn": "Add EMI Alarm",
+    "statMonthlyOutflow": "Total Monthly EMI Commitment",
+    "statDueSoon": "Alarms Within Alert Window",
+    "statPaidCycle": "Marked Paid This Cycle",
+    "emptyState": "No EMI alarms yet. Add your first loan or credit card reminder above.",
+    "badgeDueToday": "Due Today",
+    "badgeDueTomorrow": "Due Tomorrow",
+    "badgeDueInDays": "Due in {days} Days",
+    "badgePaid": "Paid This Month",
+    "badgeUpcoming": "In {days} Days",
+    "remainingTenureShort": "{months} mo left",
+    "alertWindowShort": "{days}-day advance alert",
+    "drawerTitle": "EMI Schedule Overview",
+    "drawerMonthlyEmi": "Monthly EMI / Due",
+    "drawerCountdown": "Countdown",
+    "drawerNextDue": "Next Due Date",
+    "drawerRemainingTenure": "Remaining Tenure",
+    "drawerTotalCommitment": "Total Remaining Commitment",
+    "drawerAlertWindow": "Advance Reminder Window",
+    "drawerBillingCycle": "Active Billing Cycle",
+    "markPaidBtn": "Mark Paid for Current Month",
+    "unmarkPaidBtn": "Paid for Current Month (Undo)",
+    "editBtn": "Edit Alarm",
+    "deleteBtn": "Delete Alarm",
+    "modalAddTitle": "Create EMI / Interest Alarm",
+    "modalEditTitle": "Edit EMI Alarm",
+    "fieldTitle": "Loan / Card Title",
+    "fieldTitlePlaceholder": "e.g., Education Loan EMI",
+    "fieldLender": "Lender / Bank Name",
+    "fieldLenderPlaceholder": "e.g., SBI Scholar Loan",
+    "fieldAmount": "EMI / Statement Amount (₹)",
+    "fieldDueDay": "Monthly Due Day (1–31)",
+    "fieldTenure": "Remaining Tenure (Months)",
+    "fieldAlertDays": "Advance Alert Window (1–7 Days Prior)",
+    "cancelBtn": "Cancel",
+    "saveBtn": "Save Alarm",
+    "confirmDelete": "Delete this EMI alarm?",
+    "toastCreated": "EMI alarm saved and active.",
+    "toastUpdated": "EMI alarm updated.",
+    "toastDeleted": "EMI alarm deleted.",
+    "toastPaid": "Marked paid for the current billing cycle!",
+    "toastUnpaid": "Payment status reverted to unpaid.",
+    "toastBudgetSaved": "Budget plan saved to database.",
+    "toastBudgetLoaded": "Loaded saved budget plan.",
+    "toastBudgetDeleted": "Budget plan removed."
+  }
+}

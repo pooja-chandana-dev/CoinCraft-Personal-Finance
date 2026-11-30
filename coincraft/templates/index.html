@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinCraft — Personal Financial Literacy &amp; Smart Money Companion</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS with CoinCraft Executive Theme Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8FAFC',
+            navy: {
+              DEFAULT: '#0F2942',
+              soft: '#1B3B5A',
+              pale: '#EEF3F8',
+            },
+            emeraldcc: {
+              DEFAULT: '#1E6F5C',
+              hover: '#17594A',
+              pale: '#ECF7F4',
+            },
+            goldcc: {
+              DEFAULT: '#B8860B',
+              light: '#D4AF37',
+              pale: '#FAF6E8',
+            },
+            ambercc: '#D97706',
+            crimsoncc: '#DC2626',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            sans: ['Inter', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="bg-alabaster text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Institutional Navigation Bar -->
+  <header class="bg-navy text-white sticky top-0 z-40 shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Mark -->
+        <button type="button" id="brand-home-btn" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-goldcc-light/50 flex items-center justify-center shadow-inner group-hover:bg-white/15 transition">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="#D4AF37" stroke-width="2" />
+              <circle cx="14" cy="14" r="8" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" />
+              <path d="M10 10.5H18M10 14H17M12.5 10.5C14.8 10.5 16.2 11.7 16.2 13.5C16.2 15.3 14.8 16.5 12.5 16.5H11L16.5 21" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg tracking-tight leading-none flex items-center gap-2">
+              <span data-i18n="brand.name">CoinCraft</span>
+              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded bg-goldcc-light/20 text-goldcc-light border border-goldcc-light/30">₹ INR</span>
+            </div>
+            <p class="text-[11px] text-slate-300 hidden md:block mt-0.5" data-i18n="brand.subtitle">
+              Personal Finance &amp; Smart Money Companion
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Modules">
+          <button type="button" data-tab="overview" class="cc-nav-btn active px-3.5 py-2 rounded-lg text-sm font-medium" data-i18n="nav.overview">Overview</button>
+          <button type="button" data-tab="budget" class="cc-nav-btn px-3.5 py-2 rounded-lg text-sm font-medium" data-i18n="nav.budget">Smart Budget</button>
+          <button type="button" data-tab="interest" class="cc-nav-btn px-3.5 py-2 rounded-lg text-sm font-medium" data-i18n="nav.interest">Interest &amp; EMI</button>
+          <button type="button" data-tab="safety" class="cc-nav-btn px-3.5 py-2 rounded-lg text-sm font-medium" data-i18n="nav.safety">Payment Safety</button>
+          <button type="button" data-tab="credit" class="cc-nav-btn px-3.5 py-2 rounded-lg text-sm font-medium" data-i18n="nav.credit">Credit Hub</button>
+          <button type="button" data-tab="alarms" class="cc-nav-btn px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5">
+            <span data-i18n="nav.alarms">EMI Alarms</span>
+            <span id="nav-alarm-dot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Bell + Bilingual Switcher -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button
+              type="button"
+              id="bell-btn"
+              class="relative p-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-goldcc-light/60"
+              aria-label="EMI Notifications"
+            >
+              <svg class="w-5 h-5 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+              </svg>
+              <span
+                id="bell-badge"
+                class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-ambercc text-white text-[11px] font-bold flex items-center justify-center shadow ring-2 ring-navy tabular-nums"
+              >0</span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div
+              id="bell-dropdown"
+              class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 overflow-hidden z-50"
+            >
+              <div class="px-4 py-3 bg-navy text-white flex items-center justify-between gap-2">
+                <span class="font-display font-semibold text-sm" data-i18n="header.notifications">EMI &amp; Interest Alerts</span>
+                <button
+                  type="button"
+                  id="browser-notify-btn"
+                  class="text-[11px] px-2 py-1 rounded bg-white/15 hover:bg-white/25 text-goldcc-light font-medium transition"
+                  data-i18n="header.enableBrowserAlerts"
+                >Enable Browser Alerts</button>
+              </div>
+              <div id="bell-dropdown-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+              <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-center">
+                <button
+                  type="button"
+                  id="bell-view-all-btn"
+                  class="text-xs font-semibold text-emeraldcc hover:text-emeraldcc-hover transition"
+                  data-i18n="header.viewAllAlarms"
+                >Open EMI Alarm Center</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language Switcher: English | हिन्दी -->
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-white/10 border border-white/15" role="group" aria-label="Language Switcher">
+            <button
+              type="button"
+              id="lang-en"
+              data-lang="en"
+              class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition bg-white text-navy shadow-sm"
+            >English</button>
+            <button
+              type="button"
+              id="lang-hi"
+              data-lang="hi"
+              class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition text-slate-200 hover:text-white"
+            >हिन्दी</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Navigation Strip -->
+      <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 border-t border-white/10">
+        <button type="button" data-tab="overview" class="cc-nav-btn active whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.overview">Overview</button>
+        <button type="button" data-tab="budget" class="cc-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.budget">Smart Budget</button>
+        <button type="button" data-tab="interest" class="cc-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.interest">Interest &amp; EMI</button>
+        <button type="button" data-tab="safety" class="cc-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.safety">Payment Safety</button>
+        <button type="button" data-tab="credit" class="cc-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.credit">Credit Hub</button>
+        <button type="button" data-tab="alarms" class="cc-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium" data-i18n="nav.alarms">EMI Alarms</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Proactive 3-4 Day EMI Warning Banner -->
+  <div id="emi-warning-banner" class="hidden bg-amber-50 border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2.5 text-amber-950">
+        <span class="mt-0.5 sm:mt-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-ambercc text-white shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </span>
+        <p class="text-xs sm:text-sm font-medium">
+          <span class="font-bold text-amber-900" data-i18n="banner.upcomingPrefix">Upcoming EMI Reminder:</span>
+          <span id="emi-banner-text" class="ml-1"></span>
+        </p>
+      </div>
+      <button
+        type="button"
+        id="emi-banner-review-btn"
+        class="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-lg bg-ambercc hover:bg-amber-700 text-white text-xs font-semibold transition shadow-sm"
+        data-i18n="banner.reviewBtn"
+      >Review EMI Details</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-8">
+
+    <!-- ==================== VIEW: OVERVIEW & WELCOME HERO ==================== -->
+    <section id="view-overview" class="module-view space-y-8">
+
+      <!-- Executive Welcome Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy via-navy-soft to-[#143758] text-white p-6 sm:p-9 shadow-lg border border-navy/20">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-goldcc-light/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-emeraldcc/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-goldcc-light/40 text-goldcc-light text-xs font-semibold tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-goldcc-light"></span>
+              <span data-i18n="welcome.eyebrow">Institutional Clarity for Every Indian Household</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="welcome.header">
+              Welcome to CoinCraft
+            </h1>
+            <p class="text-base sm:text-lg font-medium text-goldcc-light" data-i18n="welcome.tagline">
+              Crafting Clarity, Confidence, and Control Over Every Rupee.
+            </p>
+            <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed" data-i18n="welcome.description">
+              Demystify interest, master your monthly cash flow, protect your digital payments, and stay ahead of every EMI due date—in plain English or Hindi.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-jump-tab="budget"
+                class="px-4 py-2.5 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2"
+              >
+                <span data-i18n="welcome.ctaBudget">Open Smart Budget</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                data-jump-tab="alarms"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition"
+                data-i18n="welcome.ctaAlarms"
+              >Manage EMI Alarms</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Editorial Money-Saving Quote Card -->
+          <div class="lg:col-span-5">
+            <div class="cc-quote-card rounded-xl p-5 sm:p-6 text-slate-900 shadow-md">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-goldcc-pale text-goldcc font-serif font-bold text-lg">“</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-goldcc" data-i18n="welcome.quoteLabel">Daily Financial Wisdom</span>
+                </div>
+                <button
+                  type="button"
+                  id="cycle-quote-btn"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-navy bg-slate-100 hover:bg-slate-200 border border-slate-200 transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
+                  </svg>
+                  <span data-i18n="welcome.cycleQuote">Another Quote</span>
+                </button>
+              </div>
+              <blockquote id="quote-text" class="text-sm sm:text-base font-medium text-navy leading-relaxed min-h-[4.2rem]">
+                Loading financial wisdom...
+              </blockquote>
+              <div class="mt-3 pt-3 border-t border-amber-900/10 flex items-center justify-between text-xs text-slate-600">
+                <cite id="quote-author" class="not-italic font-semibold text-slate-700">—</cite>
+                <span id="quote-category" class="uppercase tracking-wider text-[10px] font-semibold px-2 py-0.5 rounded bg-goldcc-pale text-goldcc"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Financial Snapshot Bento Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="cc-card cc-card-hover p-5 flex items-center justify-between gap-4 cursor-pointer" data-jump-tab="budget">
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="overview.snapshotBudgetTitle">Latest Saved Budget</p>
+            <p id="overview-budget-name" class="font-display font-bold text-lg text-navy">—</p>
+            <p id="overview-budget-meta" class="text-sm text-slate-600 tabular-nums">—</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emeraldcc-pale text-emeraldcc flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="overview-emi-card" class="cc-card cc-card-hover p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="overview.snapshotEmiTitle">Next Scheduled EMI</p>
+            <p id="overview-emi-title" class="font-display font-bold text-lg text-navy">—</p>
+            <p id="overview-emi-meta" class="text-sm text-slate-600 tabular-nums">—</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-ambercc flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Educational Pillars Bento Grid -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-navy" data-i18n="overview.pillarsHeading">Four Pillars of Everyday Financial Confidence</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="overview.pillarsSubheading">Interactive tools built around ₹ INR, UPI, CIBIL scores, and real Indian household decisions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Pillar 1 -->
+          <div class="cc-card cc-card-hover p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emeraldcc-pale text-emeraldcc flex items-center justify-center font-bold">₹</div>
+              <h3 class="font-display font-bold text-base text-navy" data-i18n="overview.pillar1Title">Smart Budgeting</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="overview.pillar1Desc">Balance Needs, Wants, and SIP Savings using the 50-30-20 rule or your own custom target split.</p>
+            </div>
+            <button type="button" data-jump-tab="budget" class="mt-4 text-xs font-semibold text-emeraldcc hover:text-emeraldcc-hover inline-flex items-center gap-1">
+              <span data-i18n="overview.exploreModule">Explore Module</span> →
+            </button>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="cc-card cc-card-hover p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-pale text-navy flex items-center justify-center font-bold">%</div>
+              <h3 class="font-display font-bold text-base text-navy" data-i18n="overview.pillar2Title">Interest &amp; EMIs</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="overview.pillar2Desc">See how compounding grows wealth—or swells debt—and calculate exact loan EMIs before borrowing.</p>
+            </div>
+            <button type="button" data-jump-tab="interest" class="mt-4 text-xs font-semibold text-emeraldcc hover:text-emeraldcc-hover inline-flex items-center gap-1">
+              <span data-i18n="overview.exploreModule">Explore Module</span> →
+            </button>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="cc-card cc-card-hover p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-goldcc-pale text-goldcc flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy" data-i18n="overview.pillar3Title">Digital Payment Safety</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="overview.pillar3Desc">Spot UPI collect traps, fake QR codes, phishing SMS, and screen-sharing fraud in an interactive lab.</p>
+            </div>
+            <button type="button" data-jump-tab="safety" class="mt-4 text-xs font-semibold text-emeraldcc hover:text-emeraldcc-hover inline-flex items-center gap-1">
+              <span data-i18n="overview.exploreModule">Explore Module</span> →
+            </button>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="cc-card cc-card-hover p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-red-50 text-crimsoncc flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy" data-i18n="overview.pillar4Title">Credit &amp; Cards</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="overview.pillar4Desc">Understand CIBIL (300–900) drivers and escape the 36–42% 'Minimum Amount Due' interest trap.</p>
+            </div>
+            <button type="button" data-jump-tab="credit" class="mt-4 text-xs font-semibold text-emeraldcc hover:text-emeraldcc-hover inline-flex items-center gap-1">
+              <span data-i18n="overview.exploreModule">Explore Module</span> →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODULE 1 — SMART BUDGET SIMULATOR ==================== -->
+    <section id="view-budget" class="module-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-navy" data-i18n="budget.title">Smart Budget Simulator</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="budget.subtitle">Allocate your monthly ₹ take-home income across Needs, Wants, and Savings, benchmarked against the 50-30-20 framework.</p>
+        </div>
+        <!-- Mode Toggle -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 border border-slate-200 self-start">
+          <button type="button" id="budget-mode-benchmark" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white shadow-sm transition" data-i18n="budget.modeBenchmark">50-30-20 Benchmark</button>
+          <button type="button" id="budget-mode-custom" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-navy transition" data-i18n="budget.modeCustom">Custom Target Mode</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="cc-card p-6 space-y-5">
+            <!-- Income & Plan Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="budget-income-input" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="budget.monthlyIncome">Monthly Take-Home Income (₹)</label>
+                <input type="number" id="budget-income-input" min="1000" step="500" value="60000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-navy font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldcc/40 focus:border-emeraldcc" />
+              </div>
+              <div>
+                <label for="budget-plan-name" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="budget.planName">Budget Plan Name</label>
+                <input type="text" id="budget-plan-name" data-i18n-placeholder="budget.planNamePlaceholder" placeholder="e.g., Monthly Salary Plan" value="Monthly Salary Plan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldcc/40 focus:border-emeraldcc" />
+              </div>
+            </div>
+
+            <!-- Needs Slider -->
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2">
+                <label for="budget-needs-slider" class="text-sm font-semibold text-navy" data-i18n="budget.needsLabel">Needs (Rent, Groceries, Utilities, EMIs)</label>
+                <span id="budget-needs-pct" class="text-xs font-bold px-2 py-0.5 rounded bg-navy-pale text-navy tabular-nums">50%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" id="budget-needs-slider" class="cc-slider" min="0" max="100000" step="500" value="29000" />
+                <input type="number" id="budget-needs-input" min="0" step="500" value="29000" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-right text-sm font-semibold tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Wants Slider -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="budget-wants-slider" class="text-sm font-semibold text-goldcc" data-i18n="budget.wantsLabel">Wants (Dining, Travel, Shopping, OTT)</label>
+                <span id="budget-wants-pct" class="text-xs font-bold px-2 py-0.5 rounded bg-goldcc-pale text-goldcc tabular-nums">30%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" id="budget-wants-slider" class="cc-slider cc-slider-gold" min="0" max="100000" step="500" value="16500" />
+                <input type="number" id="budget-wants-input" min="0" step="500" value="16500" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-right text-sm font-semibold tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Savings Slider -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="budget-savings-slider" class="text-sm font-semibold text-emeraldcc" data-i18n="budget.savingsLabel">Savings &amp; Investments (Emergency Fund, SIPs, PPF)</label>
+                <span id="budget-savings-pct" class="text-xs font-bold px-2 py-0.5 rounded bg-emeraldcc-pale text-emeraldcc tabular-nums">20%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" id="budget-savings-slider" class="cc-slider cc-slider-emerald" min="0" max="100000" step="500" value="14500" />
+                <input type="number" id="budget-savings-input" min="0" step="500" value="14500" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-right text-sm font-semibold tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Custom Target Percentages (hidden in 50-30-20 mode) -->
+            <div id="custom-targets-box" class="hidden pt-3 border-t border-slate-100 space-y-2.5">
+              <p class="text-xs font-semibold text-slate-600" data-i18n="budget.customTargetsTitle">Customize Target Percentages (Must total 100%)</p>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-500 mb-1" data-i18n="budget.targetNeeds">Target Needs %</label>
+                  <input type="number" id="target-needs-pct" min="0" max="100" value="50" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold tabular-nums" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500 mb-1" data-i18n="budget.targetWants">Target Wants %</label>
+                  <input type="number" id="target-wants-pct" min="0" max="100" value="30" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold tabular-nums" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500 mb-1" data-i18n="budget.targetSavings">Target Savings %</label>
+                  <input type="number" id="target-savings-pct" min="0" max="100" value="20" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold tabular-nums" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Save CTA -->
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <button type="button" id="save-budget-btn" class="w-full py-2.5 px-4 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-sm font-semibold shadow-sm transition" data-i18n="budget.savePlan">
+                Save Plan to Database
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Budget Plans List -->
+          <div class="cc-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-sm text-navy" data-i18n="budget.savedPlansTitle">Saved Budget Plans</h3>
+            <div id="saved-budgets-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right Visuals & Guidance Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Summary Metric Cards -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="cc-card p-4">
+              <p class="text-xs font-semibold text-slate-500" data-i18n="budget.summaryAllocated">Total Allocated</p>
+              <p id="budget-total-allocated" class="font-display text-xl font-bold text-navy mt-1 tabular-nums">₹60,000</p>
+            </div>
+            <div class="cc-card p-4">
+              <p id="budget-balance-label" class="text-xs font-semibold text-slate-500" data-i18n="budget.summaryRemaining">Unallocated Surplus / Deficit</p>
+              <p id="budget-balance-value" class="font-display text-xl font-bold text-emeraldcc mt-1 tabular-nums">₹0</p>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="cc-card p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="budget.chartMixTitle">Monthly Allocation Mix</h3>
+              <div class="h-52 relative">
+                <canvas id="budget-donut-chart"></canvas>
+              </div>
+            </div>
+            <div class="cc-card p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="budget.chartCompareTitle">Your Split vs. Target Benchmark (%)</h3>
+              <div class="h-52 relative">
+                <canvas id="budget-bar-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guidance Callout -->
+          <div id="budget-guidance-box" class="cc-card p-5 border-l-4 border-l-emeraldcc">
+            <h3 class="font-display font-bold text-sm text-navy mb-1.5" data-i18n="budget.guidanceTitle">Tailored Financial Guidance</h3>
+            <p id="budget-guidance-text" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODULE 2 — INTEREST EXPLORER & EMI CALCULATOR ==================== -->
+    <section id="view-interest" class="module-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-navy" data-i18n="interest.title">Interest Explorer &amp; EMI Calculator</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="interest.subtitle">Compare simple vs. compound growth over time and plan any loan with complete clarity on interest cost.</p>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/70 border border-slate-200 self-start">
+          <button type="button" id="interest-subtab-explorer" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white shadow-sm transition" data-i18n="interest.tabExplorer">Simple vs. Compound Interest</button>
+          <button type="button" id="interest-subtab-emi" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-navy transition" data-i18n="interest.tabEmi">Loan &amp; EMI Planner</button>
+        </div>
+      </div>
+
+      <!-- Sub-tab 1: Simple vs Compound Explorer -->
+      <div id="interest-panel-explorer" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 cc-card p-6 space-y-5">
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="ci-principal-slider" class="font-semibold text-navy" data-i18n="interest.principal">Principal Amount (₹)</label>
+              <span id="ci-principal-val" class="font-bold text-navy tabular-nums">₹1,00,000</span>
+            </div>
+            <input type="range" id="ci-principal-slider" class="cc-slider" min="10000" max="2500000" step="10000" value="100000" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="ci-rate-slider" class="font-semibold text-navy" data-i18n="interest.rate">Annual Interest Rate (% p.a.)</label>
+              <span id="ci-rate-val" class="font-bold text-emeraldcc tabular-nums">10%</span>
+            </div>
+            <input type="range" id="ci-rate-slider" class="cc-slider cc-slider-emerald" min="1" max="30" step="0.5" value="10" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="ci-years-slider" class="font-semibold text-navy" data-i18n="interest.years">Time Horizon (Years)</label>
+              <span id="ci-years-val" class="font-bold text-navy tabular-nums">10</span>
+            </div>
+            <input type="range" id="ci-years-slider" class="cc-slider cc-slider-gold" min="1" max="30" step="1" value="10" />
+          </div>
+
+          <div>
+            <label for="ci-freq-select" class="block text-sm font-semibold text-navy mb-1.5" data-i18n="interest.compoundingFreq">Compounding Frequency</label>
+            <select id="ci-freq-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-navy bg-white focus:outline-none focus:ring-2 focus:ring-emeraldcc/40">
+              <option value="1" data-i18n="interest.freqAnnual">Yearly (1x)</option>
+              <option value="4" data-i18n="interest.freqQuarterly">Quarterly (4x)</option>
+              <option value="12" selected data-i18n="interest.freqMonthly">Monthly (12x)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl bg-goldcc-pale border border-goldcc/25 text-xs text-slate-700 leading-relaxed" data-i18n="interest.explorerInsight">
+            Notice how the gap widens rapidly in later years: compounding earns—or charges—interest on prior interest. Great for SIPs and PPF; dangerous for unpaid credit card balances.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="cc-card p-4">
+              <p class="text-xs font-semibold text-slate-500" data-i18n="interest.siTotal">Simple Interest Final Value</p>
+              <p id="ci-si-total" class="font-display text-lg font-bold text-navy mt-1 tabular-nums">₹2,00,000</p>
+              <p id="ci-si-interest" class="text-xs text-slate-500 mt-0.5 tabular-nums">—</p>
+            </div>
+            <div class="cc-card p-4 border-emeraldcc/30">
+              <p class="text-xs font-semibold text-emeraldcc" data-i18n="interest.ciTotal">Compound Interest Final Value</p>
+              <p id="ci-ci-total" class="font-display text-lg font-bold text-emeraldcc mt-1 tabular-nums">₹2,70,704</p>
+              <p id="ci-ci-interest" class="text-xs text-slate-500 mt-0.5 tabular-nums">—</p>
+            </div>
+            <div class="cc-card p-4 bg-goldcc-pale/60 border-goldcc/30">
+              <p class="text-xs font-semibold text-goldcc" data-i18n="interest.ciAdvantage">Compounding Difference</p>
+              <p id="ci-diff-total" class="font-display text-lg font-bold text-goldcc mt-1 tabular-nums">+₹70,704</p>
+            </div>
+          </div>
+
+          <div class="cc-card p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="interest.chartGrowthTitle">Growth Trajectory Over Time (₹)</h3>
+            <div class="h-72 relative">
+              <canvas id="interest-growth-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: Loan & EMI Planner -->
+      <div id="interest-panel-emi" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 cc-card p-6 space-y-5">
+          <div>
+            <label for="emi-loan-name" class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="interest.loanNameLabel">Loan Purpose / Label (for Alarm)</label>
+            <input type="text" id="emi-loan-name" data-i18n-placeholder="interest.loanNamePlaceholder" placeholder="e.g., Home Renovation Loan" value="Personal Loan EMI" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="emi-amount-slider" class="font-semibold text-navy" data-i18n="interest.loanAmount">Loan Amount (₹)</label>
+              <span id="emi-amount-val" class="font-bold text-navy tabular-nums">₹5,00,000</span>
+            </div>
+            <input type="range" id="emi-amount-slider" class="cc-slider" min="25000" max="10000000" step="25000" value="500000" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="emi-rate-slider" class="font-semibold text-navy" data-i18n="interest.loanRate">Loan Interest Rate (% p.a.)</label>
+              <span id="emi-rate-val" class="font-bold text-emeraldcc tabular-nums">10.5%</span>
+            </div>
+            <input type="range" id="emi-rate-slider" class="cc-slider cc-slider-emerald" min="4" max="24" step="0.25" value="10.5" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <label for="emi-tenure-input" class="font-semibold text-navy" data-i18n="interest.loanTenure">Loan Tenure</label>
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                <button type="button" id="emi-unit-years" class="px-2.5 py-1 rounded text-xs font-semibold bg-navy text-white" data-i18n="interest.unitYears">Years</button>
+                <button type="button" id="emi-unit-months" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-600" data-i18n="interest.unitMonths">Months</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="range" id="emi-tenure-slider" class="cc-slider cc-slider-gold" min="1" max="30" step="1" value="3" />
+              <input type="number" id="emi-tenure-input" min="1" max="360" value="3" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-right text-sm font-semibold tabular-nums" />
+            </div>
+          </div>
+
+          <button type="button" id="emi-create-alarm-btn" class="w-full py-3 px-4 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span data-i18n="interest.setEmiAlarmBtn">Set EMI Alarm for This Loan</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="cc-card p-4 bg-navy text-white">
+              <p class="text-xs font-medium text-slate-300" data-i18n="interest.monthlyEmi">Monthly EMI</p>
+              <p id="emi-monthly-val" class="font-display text-2xl font-bold text-goldcc-light mt-1 tabular-nums">₹16,251</p>
+            </div>
+            <div class="cc-card p-4">
+              <p class="text-xs font-semibold text-slate-500" data-i18n="interest.totalInterest">Total Interest Payable</p>
+              <p id="emi-total-interest" class="font-display text-xl font-bold text-ambercc mt-1 tabular-nums">₹85,043</p>
+            </div>
+            <div class="cc-card p-4">
+              <p class="text-xs font-semibold text-slate-500" data-i18n="interest.totalPayment">Total Amount Payable</p>
+              <p id="emi-total-payment" class="font-display text-xl font-bold text-navy mt-1 tabular-nums">₹5,85,043</p>
+            </div>
+          </div>
+
+          <div class="cc-card p-5 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="interest.emiChartTitle">Principal vs. Total Interest Split</h3>
+            <!-- Visual Percentage Bar -->
+            <div class="space-y-2">
+              <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-100">
+                <div id="emi-bar-principal" class="bg-navy transition-all duration-300" style="width: 85%"></div>
+                <div id="emi-bar-interest" class="bg-ambercc transition-all duration-300" style="width: 15%"></div>
+              </div>
+              <div class="flex justify-between text-xs font-semibold tabular-nums">
+                <span class="text-navy"><span data-i18n="interest.principalShare">Principal</span>: <span id="emi-pct-principal">85.5%</span></span>
+                <span class="text-ambercc"><span data-i18n="interest.interestShare">Interest</span>: <span id="emi-pct-interest">14.5%</span></span>
+              </div>
+            </div>
+            <div class="h-56 relative">
+              <canvas id="emi-breakdown-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODULE 3 — DIGITAL PAYMENT SAFETY LAB ==================== -->
+    <section id="view-safety" class="module-view hidden space-y-7">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-navy" data-i18n="safety.title">Digital Payment Safety Lab</h2>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="safety.subtitle">Master essential UPI, OTP, and QR rules—then test your instincts in our interactive 'Spot the Scam' sandbox.</p>
+      </div>
+
+      <!-- 5 Visual Safety Guides -->
+      <div class="space-y-3">
+        <h3 class="font-display text-lg font-bold text-navy" data-i18n="safety.guidesTitle">5 Golden Rules of Digital Payment Safety</h3>
+        <div id="safety-guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Interactive Spot the Scam Sandbox -->
+      <div class="cc-card p-6 space-y-5 border-t-4 border-t-navy">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-xl font-bold text-navy" data-i18n="safety.sandboxTitle">Interactive 'Spot the Scam' Sandbox</h3>
+            <p class="text-sm text-slate-600 mt-0.5" data-i18n="safety.sandboxSubtitle">Evaluate 6 realistic Indian payment alerts, QR prompts, and SMS messages.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-navy-pale border border-navy/15 text-xs font-bold text-navy tabular-nums">
+              <span data-i18n="safety.scoreLabel">Safety Score</span>: <span id="scam-score">0 / 6</span>
+            </div>
+            <button type="button" id="scam-reset-btn" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition" data-i18n="safety.btnReset">Restart Sandbox</button>
+          </div>
+        </div>
+
+        <div id="scam-sandbox-body" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODULE 4 — CREDIT & CREDIT CARD KNOWLEDGE HUB ==================== -->
+    <section id="view-credit" class="module-view hidden space-y-7">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-navy" data-i18n="credit.title">Credit &amp; Credit Card Knowledge Hub</h2>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="credit.subtitle">Understand how CIBIL scores work, build smart card habits, and see the true cost of paying only the Minimum Amount Due.</p>
+      </div>
+
+      <!-- Credit Score Fundamentals -->
+      <div class="cc-card p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-lg font-bold text-navy" data-i18n="credit.scoreHeading">Credit Score Fundamentals (300–900)</h3>
+            <p class="text-sm text-slate-600" data-i18n="credit.scoreRangeNote">A CIBIL / credit score of 750+ unlocks faster approvals and lower loan interest rates.</p>
+          </div>
+        </div>
+        <!-- Score Spectrum Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-semibold">
+          <div class="p-2.5 rounded-xl bg-red-50 text-crimsoncc border border-red-200" data-i18n="credit.bandPoor">300–599: Needs Repair</div>
+          <div class="p-2.5 rounded-xl bg-amber-50 text-ambercc border border-amber-200" data-i18n="credit.bandFair">600–699: Fair</div>
+          <div class="p-2.5 rounded-xl bg-navy-pale text-navy border border-navy/15" data-i18n="credit.bandGood">700–749: Good</div>
+          <div class="p-2.5 rounded-xl bg-emeraldcc-pale text-emeraldcc border border-emeraldcc/25" data-i18n="credit.bandPrime">750–900: Excellent</div>
+        </div>
+        <div id="credit-factors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Minimum Amount Due Trap Simulator -->
+      <div class="cc-card p-6 space-y-5 border-l-4 border-l-crimsoncc">
+        <div>
+          <h3 class="font-display text-xl font-bold text-navy" data-i18n="credit.trapTitle">The 'Minimum Amount Due' Trap Simulator</h3>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="credit.trapSubtitle">Paying only the 5% minimum due feels convenient—but triggers 36%–42% annual interest on the entire remaining balance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm">
+                <label for="trap-balance-slider" class="font-semibold text-navy" data-i18n="credit.cardBalance">Outstanding Card Bill (₹)</label>
+                <span id="trap-balance-val" class="font-bold text-navy tabular-nums">₹50,000</span>
+              </div>
+              <input type="range" id="trap-balance-slider" class="cc-slider cc-slider-crimson" min="10000" max="500000" step="5000" value="50000" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm">
+                <label for="trap-apr-slider" class="font-semibold text-navy" data-i18n="credit.cardApr">Annual Card Interest Rate (% APR)</label>
+                <span id="trap-apr-val" class="font-bold text-crimsoncc tabular-nums">40%</span>
+              </div>
+              <input type="range" id="trap-apr-slider" class="cc-slider cc-slider-crimson" min="24" max="48" step="1" value="40" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm">
+                <label for="trap-mindue-slider" class="font-semibold text-navy" data-i18n="credit.minDuePct">Minimum Due (% of Balance)</label>
+                <span id="trap-mindue-val" class="font-bold text-navy tabular-nums">5%</span>
+              </div>
+              <input type="range" id="trap-mindue-slider" class="cc-slider" min="3" max="10" step="1" value="5" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm">
+                <label for="trap-fixed-slider" class="font-semibold text-emeraldcc" data-i18n="credit.fixedPay">Alternative: Fixed Monthly Payment (₹)</label>
+                <span id="trap-fixed-val" class="font-bold text-emeraldcc tabular-nums">₹10,000</span>
+              </div>
+              <input type="range" id="trap-fixed-slider" class="cc-slider cc-slider-emerald" min="2000" max="100000" step="1000" value="10000" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+                <p class="text-[11px] font-semibold text-crimsoncc" data-i18n="credit.minMonthsLabel">Time to Clear (Min Due)</p>
+                <p id="trap-min-months" class="font-display text-lg font-bold text-crimsoncc mt-0.5 tabular-nums">—</p>
+                <p id="trap-min-interest" class="text-xs text-red-700 mt-0.5 tabular-nums">—</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emeraldcc-pale border border-emeraldcc/25">
+                <p class="text-[11px] font-semibold text-emeraldcc" data-i18n="credit.fixedMonthsLabel">Time to Clear (Fixed)</p>
+                <p id="trap-fixed-months" class="font-display text-lg font-bold text-emeraldcc mt-0.5 tabular-nums">—</p>
+                <p id="trap-fixed-interest" class="text-xs text-emeraldcc mt-0.5 tabular-nums">—</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-goldcc-pale border border-goldcc/30">
+                <p class="text-[11px] font-semibold text-goldcc" data-i18n="credit.interestSavedLabel">Extra Interest Saved</p>
+                <p id="trap-interest-saved" class="font-display text-lg font-bold text-goldcc mt-0.5 tabular-nums">—</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="credit.trapChartTitle">Remaining Card Balance Over Time (₹)</h4>
+              <div class="h-60 relative">
+                <canvas id="credit-trap-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Card Habits -->
+      <div class="space-y-3">
+        <h3 class="font-display text-lg font-bold text-navy" data-i18n="credit.habitsTitle">3 Smart Credit Card Habits</h3>
+        <div id="credit-habits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODULE 5 — SMART EMI & INTEREST ALARM SYSTEM ==================== -->
+    <section id="view-alarms" class="module-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-navy" data-i18n="alarms.title">Smart EMI &amp; Interest Alarm Reminder System</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="alarms.subtitle">Track recurring loan EMIs and credit card due dates with proactive 3–4 day advance reminders persisted in SQLite.</p>
+        </div>
+        <button type="button" id="open-create-alarm-btn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+          <span class="text-lg leading-none">+</span>
+          <span data-i18n="alarms.addBtn">Add EMI Alarm</span>
+        </button>
+      </div>
+
+      <!-- Summary Stat Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="cc-card p-5">
+          <p class="text-xs font-semibold text-slate-500" data-i18n="alarms.statMonthlyOutflow">Total Monthly EMI Commitment</p>
+          <p id="alarms-stat-total" class="font-display text-2xl font-bold text-navy mt-1 tabular-nums">₹0</p>
+        </div>
+        <div class="cc-card p-5 border-amber-200 bg-amber-50/40">
+          <p class="text-xs font-semibold text-amber-800" data-i18n="alarms.statDueSoon">Alarms Within Alert Window</p>
+          <p id="alarms-stat-duesoon" class="font-display text-2xl font-bold text-ambercc mt-1 tabular-nums">0</p>
+        </div>
+        <div class="cc-card p-5 border-emeraldcc/20 bg-emeraldcc-pale/40">
+          <p class="text-xs font-semibold text-emeraldcc" data-i18n="alarms.statPaidCycle">Marked Paid This Cycle</p>
+          <p id="alarms-stat-paid" class="font-display text-2xl font-bold text-emeraldcc mt-1 tabular-nums">0</p>
+        </div>
+      </div>
+
+      <!-- Alarms List -->
+      <div id="alarms-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== EMI OVERVIEW SLIDE-OVER DRAWER ==================== -->
+  <div id="emi-drawer-backdrop" class="hidden fixed inset-0 bg-navy/50 backdrop-blur-xs z-50 flex justify-end">
+    <div id="emi-drawer-panel" class="cc-drawer w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col justify-between overflow-y-auto">
+      <div class="p-6 space-y-5">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-goldcc" data-i18n="alarms.drawerTitle">EMI Schedule Overview</p>
+            <h3 id="drawer-title" class="font-display text-xl font-bold text-navy mt-1">—</h3>
+            <p id="drawer-lender" class="text-sm text-slate-500">—</p>
+          </div>
+          <button type="button" id="close-drawer-btn" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">✕</button>
+        </div>
+
+        <div id="drawer-status-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold"></div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500" data-i18n="alarms.drawerMonthlyEmi">Monthly EMI / Due</p>
+            <p id="drawer-emi" class="font-display text-xl font-bold text-navy mt-0.5 tabular-nums">—</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500" data-i18n="alarms.drawerCountdown">Countdown</p>
+            <p id="drawer-countdown" class="font-display text-xl font-bold text-ambercc mt-0.5 tabular-nums">—</p>
+          </div>
+        </div>
+
+        <dl class="divide-y divide-slate-100 text-sm">
+          <div class="py-3 flex justify-between">
+            <dt class="text-slate-500" data-i18n="alarms.drawerNextDue">Next Due Date</dt>
+            <dd id="drawer-next-due" class="font-semibold text-navy tabular-nums">—</dd>
+          </div>
+          <div class="py-3 flex justify-between">
+            <dt class="text-slate-500" data-i18n="alarms.drawerRemainingTenure">Remaining Tenure</dt>
+            <dd id="drawer-tenure" class="font-semibold text-navy tabular-nums">—</dd>
+          </div>
+          <div class="py-3 flex justify-between">
+            <dt class="text-slate-500" data-i18n="alarms.drawerTotalCommitment">Total Remaining Commitment</dt>
+            <dd id="drawer-commitment" class="font-semibold text-navy tabular-nums">—</dd>
+          </div>
+          <div class="py-3 flex justify-between">
+            <dt class="text-slate-500" data-i18n="alarms.drawerAlertWindow">Advance Reminder Window</dt>
+            <dd id="drawer-window" class="font-semibold text-navy tabular-nums">—</dd>
+          </div>
+          <div class="py-3 flex justify-between">
+            <dt class="text-slate-500" data-i18n="alarms.drawerBillingCycle">Active Billing Cycle</dt>
+            <dd id="drawer-cycle" class="font-semibold text-navy tabular-nums">—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-2.5">
+        <button type="button" id="drawer-toggle-paid-btn" class="w-full py-2.5 px-4 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-sm font-semibold shadow-sm transition">
+          Mark Paid for Current Month
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="drawer-edit-btn" class="py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-navy transition" data-i18n="alarms.editBtn">Edit Alarm</button>
+          <button type="button" id="drawer-delete-btn" class="py-2 px-3 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-semibold text-crimsoncc transition" data-i18n="alarms.deleteBtn">Delete Alarm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT EMI ALARM MODAL ==================== -->
+  <div id="alarm-modal-backdrop" class="hidden fixed inset-0 bg-navy/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <h3 id="alarm-modal-title" class="font-display font-bold text-base" data-i18n="alarms.modalAddTitle">Create EMI / Interest Alarm</h3>
+        <button type="button" id="close-alarm-modal-btn" class="text-slate-300 hover:text-white">✕</button>
+      </div>
+      <form id="alarm-form" class="p-6 space-y-4">
+        <input type="hidden" id="alarm-edit-id" value="" />
+        <div>
+          <label for="alarm-title-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldTitle">Loan / Card Title</label>
+          <input type="text" id="alarm-title-input" required data-i18n-placeholder="alarms.fieldTitlePlaceholder" placeholder="e.g., Education Loan EMI" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+        </div>
+        <div>
+          <label for="alarm-lender-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldLender">Lender / Bank Name</label>
+          <input type="text" id="alarm-lender-input" required data-i18n-placeholder="alarms.fieldLenderPlaceholder" placeholder="e.g., SBI Scholar Loan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="alarm-amount-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldAmount">EMI / Statement Amount (₹)</label>
+            <input type="number" id="alarm-amount-input" required min="1" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+          </div>
+          <div>
+            <label for="alarm-dueday-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldDueDay">Monthly Due Day (1–31)</label>
+            <input type="number" id="alarm-dueday-input" required min="1" max="31" value="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="alarm-tenure-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldTenure">Remaining Tenure (Months)</label>
+            <input type="number" id="alarm-tenure-input" required min="1" max="480" value="12" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+          </div>
+          <div>
+            <label for="alarm-window-input" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="alarms.fieldAlertDays">Advance Alert Window (1–7 Days Prior)</label>
+            <input type="number" id="alarm-window-input" required min="1" max="7" value="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldcc/40" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" id="cancel-alarm-modal-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100" data-i18n="alarms.cancelBtn">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldcc hover:bg-emeraldcc-hover text-white text-xs font-semibold shadow-sm" data-i18n="alarms.saveBtn">Save Alarm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cc-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-navy text-white text-sm font-medium shadow-xl border border-goldcc-light/30 flex items-center gap-2"></div>
+
+  <!-- Modular Application Scripts -->
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/welcome.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/budget.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/interest.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/safety.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/credit.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/alarms.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

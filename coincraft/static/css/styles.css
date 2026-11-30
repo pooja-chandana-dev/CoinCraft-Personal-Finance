@@ -1,0 +1,165 @@
+/* CoinCraft Executive Wealth-Management Design System */
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --brand-navy: #0F2942;
+  --brand-navy-soft: #1B3B5A;
+  --accent-emerald: #1E6F5C;
+  --accent-emerald-hover: #17594A;
+  --accent-gold: #B8860B;
+  --accent-gold-light: #D4AF37;
+  --status-amber: #D97706;
+  --status-crimson: #DC2626;
+  --text-primary: #0F172A;
+  --text-muted: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+
+/* Bilingual Devanagari line-height safety to prevent matra clipping */
+html[lang="hi"] body,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] p,
+html[lang="hi"] span,
+html[lang="hi"] button {
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Executive elevated cards */
+.cc-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04), 0 4px 14px rgba(15, 41, 66, 0.03);
+}
+
+.cc-card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.cc-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 24px rgba(15, 41, 66, 0.07);
+}
+
+/* Custom Range Sliders */
+input[type="range"].cc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].cc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand-navy);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 41, 66, 0.35);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].cc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--accent-emerald);
+}
+
+input[type="range"].cc-slider.cc-slider-emerald::-webkit-slider-thumb {
+  background: var(--accent-emerald);
+}
+
+input[type="range"].cc-slider.cc-slider-gold::-webkit-slider-thumb {
+  background: var(--accent-gold);
+}
+
+input[type="range"].cc-slider.cc-slider-crimson::-webkit-slider-thumb {
+  background: var(--status-crimson);
+}
+
+/* Editorial Gold Quote Card */
+.cc-quote-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 248, 242, 0.98) 100%);
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-left: 4px solid var(--accent-gold);
+}
+
+/* Nav Tab Active State */
+.cc-nav-btn {
+  position: relative;
+  color: #CBD5E1;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cc-nav-btn:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cc-nav-btn.active {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.cc-nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background-color: var(--accent-gold-light);
+  border-radius: 9999px;
+}
+
+/* Drawer slide animation */
+.cc-drawer {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
